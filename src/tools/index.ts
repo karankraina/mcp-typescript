@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { registerDivideNumbersTool } from "./divide-numbers.js";
+import { registerSnowflakeQueryExecutorTool } from "./snowflake-query-executor.js";
 
 export async function registerTools(server: McpServer) {
-    await registerDivideNumbersTool(server);
+    await registerSnowflakeQueryExecutorTool(server);
 }
 

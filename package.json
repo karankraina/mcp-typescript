@@ -9,8 +9,8 @@
   },
   "scripts": {
     "build": "tsc && chmod 755 build/src/index.js",
-    "start": "node build/src/index.js",
-    "dev": "concurrently \"tsc --watch\" \"nodemon --watch build build/src/index.js\"",
+    "start": "node --env-file=.env build/src/index.js",
+    "dev": "concurrently \"tsc --watch\" \"nodemon --watch build --env-file=.env build/src/index.js\"",
     "test": "npm run build && tap --allow-incomplete-coverage 'build/tests/**/*.test.js'",
     "test:watch": "tap --watch 'build/tests/**/*.test.js'",
     "test:coverage": "npm run build && tap --coverage-report=text 'build/tests/**/*.test.js'",
@@ -61,6 +61,7 @@
     "@modelcontextprotocol/sdk": "^1.17.5",
     "fastify": "^5.6.0",
     "pino-pretty": "^13.1.1",
+    "snowflake-sdk": "^2.3.4",
     "zod": "^3.25.64"
   },
   "devDependencies": {
